@@ -1,0 +1,219 @@
+/* Visitor Pass Styles */
+
+.pass-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.visitor-pass {
+  background: white;
+  border-radius: 15px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.pass-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.pass-header h1 {
+  margin: 0 0 15px 0;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.status-indicator {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.status-indicator.active {
+  background: #28a745;
+  color: white;
+}
+
+.status-indicator.inactive {
+  background: #6c757d;
+  color: white;
+}
+
+.pass-body {
+  padding: 30px;
+}
+
+.pass-section {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.pass-section:last-of-type {
+  border-bottom: none;
+}
+
+.pass-section h3 {
+  color: #333;
+  margin: 0 0 15px 0;
+  font-size: 18px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px dashed #e0e0e0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #666;
+  flex: 0 0 40%;
+}
+
+.detail-value {
+  color: #333;
+  flex: 0 0 58%;
+  text-align: right;
+  word-break: break-word;
+}
+
+.pass-notice {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #856404;
+}
+
+.pass-footer {
+  padding: 20px 30px;
+  background: #f8f9fa;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-checkout,
+.btn-back {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.btn-checkout {
+  background: #28a745;
+  color: white;
+}
+
+.btn-checkout:hover {
+  background: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-back {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-back:hover {
+  background: #5a6268;
+}
+
+.checked-out-message {
+  background: #d1ecf1;
+  color: #0c5460;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.error-card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.error-card h2 {
+  color: #dc3545;
+  margin-bottom: 15px;
+}
+
+.error-card p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: white;
+}
+
+/* Print styles */
+@media print {
+  .pass-container {
+    background: white;
+  }
+
+  .pass-footer {
+    display: none;
+  }
+
+  .visitor-pass {
+    box-shadow: none;
+    border: 2px solid #333;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .pass-header h1 {
+    font-size: 22px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .detail-label,
+  .detail-value {
+    flex: 1;
+    text-align: left;
+  }
+
+  .detail-value {
+    font-weight: 600;
+  }
+
+  .pass-footer {
+    flex-direction: column;
+  }
+}

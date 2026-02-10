@@ -1,0 +1,36 @@
+# Enable URL Rewriting
+RewriteEngine On
+
+# Set base directory
+RewriteBase /backend/
+
+# Allow CORS (Cross-Origin Resource Sharing)
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Handle preflight requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# Redirect API endpoints to appropriate files
+# Example: /api/visitor/register -> /api/visitor/register.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/visitor/register$ api/visitor/register.php [L,QSA]
+
+RewriteRule ^api/visitors$ api/visitors/index.php [L,QSA]
+
+RewriteRule ^api/visitor/([0-9]+)$ api/visitor/show.php?id=$1 [L,QSA]
+
+RewriteRule ^api/visitor/approve/([0-9]+)$ api/visitor/approve.php?id=$1 [L,QSA]
+
+RewriteRule ^api/visitor/reject/([0-9]+)$ api/visitor/reject.php?id=$1 [L,QSA]
+
+RewriteRule ^api/visitor/checkout/([0-9]+)$ api/visitor/checkout.php?id=$1 [L,QSA]
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default character set
+AddDefaultCharset UTF-8
